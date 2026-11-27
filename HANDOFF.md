@@ -28,3 +28,9 @@
 1. Kullanıcının önizleme geri bildirimine göre ana sayfadaki proje ve yazı odağını netleştir.
 2. Kullanıcı paylaştığında gerçek adını, özgeçmişini ve yazılarını ilgili `content/` dosyalarına ekle.
 3. Kullanıcı karar verdiğinde GitHub depo görünürlüğünü ve sitenin erişim ayarını ayrı ayrı ele al.
+
+## GitHub Pages
+
+- Pages API 404 döndürdü. GitHub deposunun özel olduğu doğrulandı.
+- Manuel yayın iş akışı `.github/workflows/pages.yml` eklendi. Derleme hem kök adreste hem `/Persona/` altında doğrulandı.
+- Sonraki adım: GitHub Pages kaynağını GitHub Actions seçmek ve herkese açık yayın kararı verildiğinde iş akışını çalıştırmak.

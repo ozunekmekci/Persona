@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import MarkdownIt from 'markdown-it';
 
 const markdown = new MarkdownIt();
+const basePath = (process.env.SITE_BASE_PATH || '').replace(/\/$/, '');
+const writePage = (path, html) => writeFile(path, html.replace(/(\b(?:href|src)=")\/(?!\/)/g, '$1' + basePath + '/'));
 const profile = JSON.parse(await readFile('content/ozgecmis.json', 'utf8'));
 const site = JSON.parse(await readFile('content/site.json', 'utf8'));
 const siteName = site.ad;
@@ -243,11 +245,11 @@ for (const [family, files] of Object.entries(fonts)) {
   for (const file of files) await cp(`node_modules/${family}/files/${file}`, `dist/assets/${file}`);
   await cp(`node_modules/${family}/LICENSE`, `dist/assets/${family.split('/')[1]}-LICENSE.txt`);
 }
-await writeFile('dist/index.html', home);
-await writeFile('dist/ozgecmis/index.html', cv);
+await writePage('dist/index.html', home);
+await writePage('dist/ozgecmis/index.html', cv);
 for (const post of posts) {
   const directory = `dist/yazilar/${post.slug}`;
   await mkdir(directory, { recursive: true });
-  await writeFile(`${directory}/index.html`, postPage(post));
+  await writePage(`${directory}/index.html`, postPage(post));
 }
 console.log(`Derlendi: ana sayfa, özgeçmiş, ${posts.length} yazı.`);
