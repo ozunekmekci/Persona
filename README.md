@@ -13,11 +13,13 @@ npm run dev
 
 ## Ana sayfa
 
-Site adı, giriş metni ve öne çıkan çalışmalar `content/site.json` dosyasında. Özgeçmişe ad eklendiğinde ana sayfada kullanıcı adının yerine gösterilir.
+En yeni yazı manşette görünür. İkinci sayfa yazının açılışından otomatik hazırlanır ve yazının devamına bağlanır. Önceki yazılar tarih sırasıyla arşive geçer. Site adı ve kullanıcı adı `content/site.json` dosyasından gelir.
 
 ## Yazı ekleme
 
-`content/yazilar/` içinde bir Markdown dosyası oluştur. Dosya adı bağlantıda kullanılır. Üstteki `---` satırları arasına şu JSON bilgilerini koy:
+`npm run yazi -- "Yazının başlığı"` komutu tarihli bir taslak oluşturur. Dosyaya özetini ve metnini yaz. Gazetede görünmesi için `"taslak": false` yapıp `npm run build` çalıştır. Başlık, özet, tarih ve kategori normal bir sayı için yeterlidir.
+
+İstersen `content/yazilar/` içinde elle bir Markdown dosyası da oluşturabilirsin. Dosya adı bağlantıda kullanılır. Üstteki `---` satırları arasına şu JSON bilgilerini koy:
 
 ```md
 ---
@@ -37,7 +39,8 @@ Yazının giriş paragrafı.
 Bir paragraf.
 ```
 
-- `kategori` ziyaretçinin kullanabileceği bir yazı filtresine dönüşür.
+- Arşivde birden fazla kategori varsa kategori filtresi görünür.
+- Manşete fotoğraf eklemek için görseli `src/assets/` içine koy ve dosya adını `kapak` alanına yaz. Özel manşet, fotoğraf kredisi ve bölüm spotları için mevcut OSAI yazısındaki isteğe bağlı `gazete` alanını örnek alabilirsin.
 - `gorsel` için `curve`, `notes` veya `shape` kullanabilir ya da alanı boş bırakabilirsin.
 - `ornek: true` yazıya örnek etiketi ekler. `taslak: true` yazıyı derlemeden çıkarır. Her iki alan da JSON içinde çift tırnakla yazılır.
 - `##` başlıkları yazının içindekiler menüsüne eklenir.
