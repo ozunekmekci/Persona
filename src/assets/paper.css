@@ -209,7 +209,7 @@ body[data-page="home"] {
 }
 
 /* The spine stays on the desk while the outer edge rises towards the reader. */
-.paper-stage[data-turning] { clip-path: inset(-4% -6% -5% -6%); }
+.paper-stage[data-turning] { perspective-origin: right 35%; clip-path: inset(-4% -6% -5% -6%); }
 .paper-stage[data-turning="forward"] #gazete { visibility: hidden; }
 .turn-under,.turning-leaf { position: absolute; inset: 0 0 auto; width: 100%; }
 .turn-under { min-height: 100%; }
@@ -217,4 +217,37 @@ body[data-page="home"] {
 .turn-face { backface-visibility: hidden; box-shadow: 5px 5px 12px #27241a45; }
 .turning-leaf::before,.turning-leaf::after { content: ""; position: absolute; inset: 0; backface-visibility: hidden; }
 .turning-leaf::before { transform: rotateY(180deg); background: linear-gradient(90deg,#80766045,transparent 25%,#fff3 70%),url(paper-grain.png),var(--sheet); background-blend-mode: multiply; }
-.turning-leaf::after { transform: translateZ(.2px); pointer-events: none; background: linear-gradient(90deg,#3f321a3a,transparent 15%,#fff6 56%,#473d2938); opacity: 0; }
+.turning-leaf::after { transform: translateZ(.2px); pointer-events: none; background: linear-gradient(90deg,#3f321a3a,transparent 15%,#fff6 56%,#473d2938); opacity: var(--leaf-shade,0); }
+
+/* Keep the grip outside the columns so readers can still select the text. */
+.paper-edge {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: clamp(12px, 1.65vw, 24px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.paper-edge::before,.paper-edge::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 19px;
+  height: 19px;
+  background: linear-gradient(45deg, transparent 44%, #827765 50%, #d7d0bf 54%, #f1ecdf 80%, #e2ddcd);
+  transition: width .18s, height .18s;
+}
+.paper-edge::before { top: 0; }
+.paper-edge::after { bottom: 0; transform: scaleY(-1); }
+.paper-edge:hover::before,.paper-edge:hover::after { width: 28px; height: 28px; }
+.paper-stage[data-folio="2"] .paper-edge { right: auto; left: 0; transform: scaleX(-1); }
+.folio-link { cursor: grab; user-select: none; touch-action: pan-y; }
+.paper-stage:is([data-turning],[data-folding]) .paper-edge { visibility: hidden; }
+.paper-stage[data-dragging],.paper-stage[data-dragging] * { cursor: grabbing; user-select: none; }
+@media (prefers-reduced-motion: reduce) {
+  .paper-edge::before,.paper-edge::after { transition: none; }
+}
+@media print {
+  .paper-edge { display: none; }
+}

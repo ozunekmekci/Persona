@@ -98,3 +98,6 @@
 
 - Kullanıcı iki sayfalı gazetenin GitHub'a gönderilmesini istedi. Başlangıç `main` / `6991e82`, uzaktaki `main` / `a8ab671`. İkinci sayfa HTTP 200, derleme ve fark kontrolü geçti.
 - Plan: Mevcut kaynakların checkpoint'ini main'e gönder. Sonra fareyle köşeden tutma, bırakıp tamamlama ve vazgeçme davranışını ekle. İki yönde gerçek fare girdisiyle doğrula.
+- Onaylanan iki sayfalı sürüm `f369609` olarak GitHub `main` dalına gönderildi. Sonraki adım fare etkileşimi.
+- Fareyle çevirme tamamlandı. İlk sayfanın sağ, ikinci sayfanın sol kenarını sürükleyince yaprak imleci takip ediyor. Kısa sürükleme ve Escape hareketi geri alıyor. GitHub main'e ayrı commit olarak gönderilecek.
+- Doğrulandı: Chromium'da gerçek fareyle iki yönde çevirme, kısa bırakma, yön değiştirme, Escape, metin seçme ve Enter. 1360/320 px, 390 px azaltılmış hareket ve JavaScript kapalı gezinme geçti. Kök ve /Persona/ derlemeleri ile fark kontrolü başarılı.

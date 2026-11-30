@@ -278,6 +278,8 @@ function editionPage(number) {
           ${lead ? `<strong>${escape(lead.gazete?.manset || lead.baslik)}</strong><p>${escape(lead.ozet)}</p>` : ''}
         </div>
       </div>
+      ${lead ? `<a class="paper-edge" data-turn data-grip hidden tabindex="-1" aria-hidden="true" draggable="false"
+        href="${front ? '/sayfa/2/' : '/'}" title="${front ? 'İkinci sayfa için sola sürükle' : 'Birinci sayfa için sağa sürükle'}"></a>` : ''}
     </div></div>
     ${front && archive.length ? `<section class="press-archive" id="arsiv"><h2>Önceki yazılar</h2>
       ${categories.length > 1 ? `<div class="filters" role="group" aria-label="Yazı kategorileri" hidden>
