@@ -4,54 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Aklıma takılanları burada yazıyorum.">
-  <meta name="theme-color" content="#242820">
+  <meta name="theme-color" content="#d4d0c6">
   <title>Persona</title>
   <link rel="icon" type="image/png" href="/Persona/assets/favicon.png">
   <link rel="stylesheet" href="/Persona/assets/style.css?v=0f3019a661">
-  <script type="module" src="/Persona/assets/home.js?v=63bb0fa956"></script>
+  <link rel="stylesheet" href="/Persona/assets/paper.css?v=574e6ef6c7">
+  <script type="module" src="/Persona/assets/paper.js?v=c28a1c5a06"></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-row">
-      <a class="brand" href="/Persona/" aria-current="page"><span class="brand-mark" aria-hidden="true"></span><span>Persona</span></a>
-      <nav aria-label="Ana menü">
-        <a href="/Persona/#yazilar" >Düşüncelerim</a>
-        <a href="/Persona/ozgecmis/" >Ben kimim?</a>
-      </nav>
-    </div>
+  
+  <header class="desk-bar">
+    <a href="/Persona/" aria-current="page"><i class="paper-icon" aria-hidden="true"></i> Okuma masası</a>
+    <nav aria-label="Gazete menüsü"><button type="button" data-fold aria-controls="gazete" aria-expanded="true" hidden>Gazeteyi katla</button><a href="/Persona/ozgecmis/">Ben kimim? <span aria-hidden="true">↗</span></a></nav>
   </header>
-  <main id="icerik">
-    <section class="hero" aria-labelledby="giris"><div class="shell hero-layout">
-      <div class="hero-copy">
-        <p class="hero-name">@ozunekmekci</p>
-        <h1 id="giris">Merhaba.</h1>
-        <p>Aklıma takılanları burada yazıyorum.</p>
+  <main id="icerik" class="press-desk">
+    <div class="paper-stage" data-folio="1"><div class="paper-plane">
+      <div class="under-sheet" aria-hidden="true"></div><div class="under-sheet second" aria-hidden="true"></div>
+      <div class="newsprint" id="gazete">
+        <header class="masthead">
+          <div class="mast-wing"><b>Kişisel gazete</b><span>@ozunekmekci</span></div>
+          <h1>Persona</h1>
+          <div class="mast-wing issue-mark"><b>Sayı</b><span>01</span></div>
+        </header>
+        <div class="dateline"><span>Fikir ve bilim</span><time datetime="2026-11-28">28 Kasım 2026 Cumartesi</time><a class="folio-link" data-turn href="/Persona/sayfa/2/">2. sayfa <span aria-hidden="true">→</span></a></div>
+        <div id="yazilar"><article class="press-lead">
+    <div class="lead-copy">
+      <p class="press-kicker"><b>Manşet</b><span>OSAI Manifestosu</span></p>
+      <h2><a href="/Persona/yazilar/osai-kuresel-acik-kaynak-bilim-manifestosu/">Bir ömre kaç keşif sığar?</a></h2>
+      <p class="lead-summary">Yapay zeka keşfe giden süreyi kısaltabilir. Daha uzun ve sağlıklı bir ömür ise peşine düştüğümüz sorular için bize zaman kazandırır.</p>
+      <div class="lead-links"><a href="/Persona/yazilar/osai-kuresel-acik-kaynak-bilim-manifestosu/">Yazıyı oku <span aria-hidden="true">→</span></a><span>9 dk okuma</span></div>
+    </div>
+    <figure class="lead-photo"><div><img src="/Persona/assets/goldstone.webp" alt="Goldstone anteninin gece göğüne dönük çanağı." width="768" height="510"></div>
+      <figcaption><span>Goldstone’un 70 metrelik anteni. Mojave Çölü, 2012.</span> <a href="https://www.jpl.nasa.gov/images/pia17790-goldstone-70-meter/">NASA/JPL-Caltech</a></figcaption></figure>
+    </article>
+    <section class="press-columns" aria-label="Manşet yazısından bölümler"><article><span class="column-topic">Düşünce deneyi</span>
+      <h3><a href="/Persona/yazilar/osai-kuresel-acik-kaynak-bilim-manifestosu/#einstein">Einstein’ın elinde yapay zeka olsaydı?</a></h3>
+      <p>Einstein bir fikri sınamak için gereken hesapları bir günde bitirebilseydi, kalan zamanda hangi sorunun peşine düşerdi?</p></article><article><span class="column-topic">Yaşam</span>
+      <h3><a href="/Persona/yazilar/osai-kuresel-acik-kaynak-bilim-manifestosu/#daha-uzun-ve-saglikli-bir-yasam-icin">Daha uzun, sağlıklı bir ömür neyi değiştirir?</a></h3>
+      <p>Bazı sorular bir araştırmacının çalışma hayatından uzun sürüyor. Sağlıklı geçen yıllar, yarım kalan bir deneye geri dönme fırsatı verebilir.</p></article><article><span class="column-topic">Uzay</span>
+      <h3><a href="/Persona/yazilar/osai-kuresel-acik-kaynak-bilim-manifestosu/#uzayi-daha-hizli-nasil-kesfedebiliriz">Uzayı daha hızlı nasıl keşfedebiliriz?</a></h3>
+      <p>Bir yıldızın ışığındaki küçük bir düşüş, yörüngedeki bir gezegenin izi olabilir. Kepler verilerinde bu izi nasıl bulduk?</p></article></section></div>
+        <footer class="paper-foot"><span>Persona · @ozunekmekci</span><a class="folio-link" data-turn href="/Persona/sayfa/2/">2. sayfa <span aria-hidden="true">→</span></a></footer>
       </div>
-      
-    </div></section>
-    <section class="shell writing" id="yazilar" aria-labelledby="yazilar-baslik">
-      <div class="section-heading">
-        <h2 id="yazilar-baslik">Düşüncelerim</h2>
-        
+      <div class="paper-leaf" hidden aria-hidden="true" inert>
+        <div class="leaf-inside"></div>
+        <div class="leaf-cover"><span class="cover-name">Persona</span>
+          <div class="cover-date">Kişisel gazete · Sayı 01</div>
+          <strong>Bir ömre kaç keşif sığar?</strong><p>Yapay zeka keşfe giden süreyi kısaltabilir. Daha uzun ve sağlıklı bir ömür ise peşine düştüğümüz sorular için bize zaman kazandırır.</p>
+        </div>
       </div>
-      <div class="post-grid"><article class="post-card" data-category="Bilim">
-    <a class="post-link" href="/Persona/yazilar/osai-kuresel-acik-kaynak-bilim-manifestosu/">
-      <div class="post-art"><img src="/Persona/assets/osai-kapak.webp" width="768" height="432" alt=""></div>
-      <div class="post-card-content">
-        <span class="category">Bilim</span>
-        <h3>Neden Bilimi Hızlandırmalıyız? — OSAI Küresel Açık Kaynak Bilim Manifestosu</h3>
-        <p>Yapay zeka keşfe giden süreyi kısaltabilir. Daha uzun ve sağlıklı bir ömür ise peşine düştüğümüz sorular için bize zaman kazandırır.</p>
-        <div class="post-meta"><span><time datetime="2026-11-28">28 Kasım 2026</time><span class="meta-dot" aria-hidden="true"></span>9 dk</span></div>
-      </div>
-    </a>
-  </article></div>
-      
-      <p class="sr-only" data-filter-result aria-live="polite"></p>
-    </section>
+      <a class="paper-edge" data-turn data-grip hidden tabindex="-1" aria-hidden="true" draggable="false"
+        href="/Persona/sayfa/2/" title="İkinci sayfa için sola sürükle"></a>
+    </div></div>
+    
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-row"><a class="brand" href="/Persona/"><span class="brand-mark" aria-hidden="true"></span><span>Persona</span></a><a href="/Persona/ozgecmis/">Ben kimim?</a></div>
-  </footer>
+  
 </body>
 </html>
