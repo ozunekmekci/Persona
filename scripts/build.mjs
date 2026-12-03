@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dosyaDeneyleri } from './dosya-deneyleri.mjs';
 import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 import { parseFragment, serialize, serializeOuter } from 'parse5';
@@ -27,6 +28,7 @@ const titleSlug = title => title.toLocaleLowerCase('tr').normalize('NFD')
   .replace(/^-|-$/g, '');
 
 const experiments = {
+  ...dosyaDeneyleri,
   curve: () => `
     <figure class="experiment" data-experiment="curve">
       <figcaption>Hareket eğrileri</figcaption>
@@ -138,6 +140,7 @@ function layout({ title, summary, page, body, scripts = [] }) {
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="stylesheet" href="${assetUrl('style.css')}">
   ${page === 'home' ? `<link rel="stylesheet" href="${assetUrl('paper.css')}">` : ''}
+  ${scripts.includes('dosyalar') ? `<link rel="stylesheet" href="${assetUrl('dosyalar.css')}">` : ''}
   ${scripts.map(script => `<script type="module" src="${assetUrl(script + '.js')}"></script>`).join('\n  ')}
 </head>
 <body data-page="${page}">
@@ -180,7 +183,9 @@ function card(post) {
   </article>`;
 }
 
-const [lead, ...archive] = posts;
+const [lead, ...otherPosts] = posts;
+const issueStories = otherPosts.filter(post => post.tarih === lead.tarih).slice(0, 3);
+const archive = otherPosts.filter(post => !issueStories.includes(post));
 const categories = [...new Set(archive.map(post => post.kategori))];
 const issueDate = lead && new Intl.DateTimeFormat('tr-TR', { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(lead.tarih));
 const issue = String(posts.length).padStart(2, '0');
@@ -190,7 +195,10 @@ function frontStory(post) {
   const edition = post.gazete || {};
   const href = `/yazilar/${post.slug}/`;
   const photo = edition.fotograf || post.kapak;
-  const columns = (edition.bolumler || []).map(section => {
+  const columns = issueStories.length ? issueStories.map(story =>
+    `<article><span class="column-topic">${escape(story.kategori)}</span>
+      <h3><a href="/yazilar/${story.slug}/">${escape(story.baslik)}</a></h3>
+      <p>${escape(story.ozet)}</p></article>`) : (edition.bolumler || []).map(section => {
     const heading = post.headings.find(h => h.id === section.id);
     if (!heading) throw new Error(`Gazete bölüm bağlantısı bulunamadı: ${post.slug}#${section.id}`);
     return `<article><span class="column-topic">${escape(section.konu)}</span>
@@ -207,7 +215,7 @@ function frontStory(post) {
     ${photo ? `<figure class="lead-photo"><div><img src="/assets/${escape(photo)}" alt="${escape(edition.alt || '')}" width="768" height="510"></div>
       ${edition.altyazi ? `<figcaption><span>${escape(edition.altyazi)}</span> ${edition.kaynak ? `<a href="${escape(edition.kaynak)}">${escape(edition.kredi)}</a>` : escape(edition.kredi)}</figcaption>` : ''}</figure>` : ''}
     </article>
-    ${columns.length ? `<section class="press-columns" aria-label="Manşet yazısından bölümler">${columns.join('')}</section>` : ''}`;
+    ${columns.length ? `<section class="press-columns" aria-label="${issueStories.length ? 'Bu sayıdaki diğer yazılar' : 'Manşet yazısından bölümler'}">${columns.join('')}</section>` : ''}`;
 }
 
 function insideStory(post) {
@@ -306,6 +314,7 @@ function postPage(post) {
         <h1>${escape(post.sayfaBasligi || post.baslik)}</h1>
         <p>${escape(post.spot || post.ozet)}</p>
       </header>
+      ${post.betik === 'dosyalar' && post.kapak ? `<figure class="story-picture"><img src="/assets/${escape(post.kapak)}" alt="${escape(post.gazete?.alt)}" width="1440" height="960"><figcaption>${escape(post.gazete?.altyazi)} ${escape(post.gazete?.kredi)}</figcaption></figure>` : ''}
       <div class="reading-layout">
         ${post.headings.length ? `<aside class="toc"><nav aria-label="İçindekiler">${contents}</nav></aside>` : ''}
         <article class="prose${post.betik === 'osai' ? ' osai-article' : ''}">${post.html}</article>
